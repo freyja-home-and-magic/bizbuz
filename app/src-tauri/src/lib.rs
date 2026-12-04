@@ -16,7 +16,7 @@ const BDO_HASH: &str = "bizbuz-card";
 //
 // HomeVentory dark, matching the app's own dark mode in style.css (the
 // `prefers-color-scheme: dark` block: #1a1a1a ground, glacier-white text) and
-// Linkitylink's published card, so the two apps' web cards are the same.
+// linkitylink's published card, so the two apps' web cards are the same.
 //
 // Evergreen stays for FILLED surfaces — the avatar circle and the button —
 // but not for text or thin strokes on the ground: #2E5E4E on #1a1a1a is about
@@ -24,7 +24,7 @@ const BDO_HASH: &str = "bizbuz-card";
 //
 // PALETTE_* is also sent to savage on publish (see publish_card), which
 // themes the page chrome around the card — savage otherwise falls back to
-// that same old BizBuz scheme for every app it serves.
+// that same old bizbuz scheme for every app it serves.
 const PALETTE_BG: &str = "#1a1a1a";        // app dark-mode ground
 const PALETTE_GREEN: &str = "#2E5E4E";     // deep evergreen
 const PALETTE_ACCENT: &str = "#4FA3F7";    // signal blue
@@ -67,7 +67,7 @@ const FALLBACK_BASE_HOST: &str = "prod.8as.world";
 /// install onto. Empty on a prod build, which leaves everything below exactly
 /// as it was; set on a dev build (see bases.json and build.rs).
 ///
-/// BizBuz is the only app in the family whose base is per-install rather than
+/// bizbuz is the only app in the family whose base is per-install rather than
 /// a compiled-in constant, so "this build points at dev" cannot be a URL
 /// swap here — it has to override the pinning, or a dev build would still
 /// send anyone with a real state to their per-state prod base and only be
@@ -76,7 +76,7 @@ const BUILD_ENV: &str = env!("BIZBUZ_BUILD_ENV");
 const FORCE_BASE_HOST: &str = env!("FORCE_BASE_HOST");
 
 /// Logged once when the base is settled, which is also what puts this string
-/// in the binary for scripts/build-ios.cjs to find. Verifying BizBuz by URL
+/// in the binary for scripts/build-ios.cjs to find. Verifying bizbuz by URL
 /// isn't possible — `dev.8as.world` is LEGACY_BASE_HOST and ships in every
 /// build — so the marker is the evidence.
 const BASE_MARKER: &str = env!("BASE_MARKER");
@@ -268,7 +268,7 @@ fn establish_base_from_state(app: &tauri::AppHandle, state: Option<&str>) {
 // changes.
 
 // (Category selection lives on the shared Canonical Profile now — idothis
-// owns the taxonomy, and BizBuz no longer has its own copy or a
+// owns the taxonomy, and bizbuz no longer has its own copy or a
 // `<select>` for it. Any "what kind of business is this" tagging is
 // expressed via the free-form canonical fields the user fills in for
 // cross-app use.)
@@ -617,7 +617,7 @@ fn render_card_svg(profile: &Profile) -> String {
     // Name baseline. The avatar's bottom edge is cy + r = 170, and a 26px bold
     // name's cap height reaches ~19px above its baseline — at 190 that left
     // about a pixel between them. 216 gives the photo breathing room, and
-    // matches Linkitylink's card; everything below lays out from `y`.
+    // matches linkitylink's card; everything below lays out from `y`.
     let mut y: u32 = 216;
     let mut body = String::new();
 
@@ -972,7 +972,7 @@ async fn publish_card(app: tauri::AppHandle, card_id: String) -> Result<Profile,
 
     // Themes savage's page chrome — the ground behind the card and the "Save
     // Contact" button — to match the card itself. Without this savage falls
-    // back to BizBuz's pre-HomeVentory colours for every app it serves, so
+    // back to bizbuz's pre-HomeVentory colours for every app it serves, so
     // the card would sit on a near-black page with a bright green button.
     //
     // savage only accepts literal hex here and ignores anything else, since
@@ -989,7 +989,7 @@ async fn publish_card(app: tauri::AppHandle, card_id: String) -> Result<Profile,
     // savage's page for this card carries a "make your own" button that goes
     // through its tap counter. Taps on it count toward the owner's referral
     // share, the same as taps on their invite card, but only once the
-    // program is live and they've set up payouts in GetPayed. Cards are
+    // program is live and they've set up payouts in getpayed. Cards are
     // republished on every launch, so connecting later reaches them all.
     if REFERRALS_LIVE {
         if let Some(destination) = shared_payout_destination(&app).await {
@@ -1052,7 +1052,7 @@ async fn publish_card(app: tauri::AppHandle, card_id: String) -> Result<Profile,
 // savage's sanitizer strips <script>/javascript:/data: content from the svg
 // (see render_card_svg's doc comment), so an automatic redirect to the App
 // Store can't survive being embedded in the svg - instead the svg just has
-// a plain "Get BizBuz" button, a real <a href> to the App Store, which is
+// a plain "Get bizbuz" button, a real <a href> to the App Store, which is
 // exactly the same kind of link the card's own contact rows already use.
 
 const REFERRAL_HASH: &str = "bizbuz-referral";
@@ -1078,8 +1078,8 @@ const REFERRAL_DESIGN: u32 = 2 + REFERRALS_LIVE as u32;
 /// The HomeFront referral program: each month, half of what this app earns
 /// is shared with the people whose invite cards get tapped, up to $50 each
 /// (savage counts the taps and its referral-payouts script pays them). It
-/// pays out through the Stripe account people connect in GetPayed, so it
-/// stays off until GetPayed is on the App Store: put its listing here to
+/// pays out through the Stripe account people connect in getpayed, so it
+/// stays off until getpayed is on the App Store: put its listing here to
 /// switch the program on. That also bumps REFERRAL_DESIGN, so every invite
 /// card already shared is rewritten to route its button through the counter.
 const GETPAYED_APP_STORE_URL: Option<&str> = Some("https://apps.apple.com/app/id6808066148");
@@ -1192,7 +1192,7 @@ fn write_referral_links(app: &tauri::AppHandle, links: &HashMap<String, Referral
 }
 
 /// Renders the referral SVG: a simplified echo of the app icon's
-/// stacked-cards mark, a tagline, and a "Get BizBuz" button linking to the
+/// stacked-cards mark, a tagline, and a "Get bizbuz" button linking to the
 /// App Store.
 fn render_referral_svg(app_store_url: &str) -> String {
     const WIDTH: u32 = 400;
@@ -1213,10 +1213,10 @@ fn render_referral_svg(app_store_url: &str) -> String {
 <rect x="{}" y="58" width="140" height="95" rx="18" fill="{CARD_BACK}"/>
 <rect x="{}" y="83" width="140" height="95" rx="18" fill="url(#markGradient)"/>
 <circle cx="{}" cy="110" r="11" fill="{BG}"/>
-<text x="{cx}" y="216" font-family="sans-serif" font-size="34" font-weight="bold" fill="{PALETTE_MINT}" text-anchor="middle">BizBuz</text>
+<text x="{cx}" y="216" font-family="sans-serif" font-size="34" font-weight="bold" fill="{PALETTE_MINT}" text-anchor="middle">bizbuz</text>
 <text x="{cx}" y="240" font-family="sans-serif" font-size="14" fill="rgba({PALETTE_INK_RGB},0.7)" text-anchor="middle">Digital business cards, made simple.</text>
 <text x="{cx}" y="270" font-family="sans-serif" font-size="14" fill="{PURPLE}" text-anchor="middle">You've been invited to try it out.</text>
-<a href="{}"><rect x="{}" y="{button_y}" width="240" height="56" rx="16" fill="{GREEN}"/><text x="{cx}" y="{}" font-family="sans-serif" font-size="18" font-weight="bold" fill="{PALETTE_ON_GREEN}" text-anchor="middle">Get BizBuz</text></a>
+<a href="{}"><rect x="{}" y="{button_y}" width="240" height="56" rx="16" fill="{GREEN}"/><text x="{cx}" y="{}" font-family="sans-serif" font-size="18" font-weight="bold" fill="{PALETTE_ON_GREEN}" text-anchor="middle">Get bizbuz</text></a>
 {footer}</svg>"#,
         cx - 90,
         cx - 70,
@@ -1235,11 +1235,11 @@ fn render_referral_svg(app_store_url: &str) -> String {
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 struct ReferralStatus {
-    /// The program is switched on (GetPayed is on the App Store).
+    /// The program is switched on (getpayed is on the App Store).
     live: bool,
-    /// Payouts are set up in GetPayed, so this install can earn.
+    /// Payouts are set up in getpayed, so this install can earn.
     connected: bool,
-    /// GetPayed's App Store listing, for the "set up payouts" button.
+    /// getpayed's App Store listing, for the "set up payouts" button.
     getpayed_url: Option<String>,
     /// savage's taps-and-payouts endpoint for this install's invite card,
     /// once it has one. Fetched by the page itself.
@@ -1247,7 +1247,7 @@ struct ReferralStatus {
 }
 
 /// What the share screen should show: an invitation to connect payouts in
-/// GetPayed, or the invite link with what it has earned.
+/// getpayed, or the invite link with what it has earned.
 #[tauri::command]
 async fn referral_status(app: tauri::AppHandle) -> ReferralStatus {
     let connected = shared_payout_destination(&app).await.is_some();
@@ -1381,7 +1381,7 @@ async fn post_to_pool(app: &tauri::AppHandle, route: &str, body: &serde_json::Va
 
 /// Joins the pool on this base: savage passes our signed Fount create
 /// request on to Fount, which is how it learns which uuid is ours. Brings
-/// the payout destination GetPayed shared, if any, signed by the identity
+/// the payout destination getpayed shared, if any, signed by the identity
 /// so nobody else can set it. Runs on every launch and return to the app:
 /// it's idempotent, and it's how a newly connected payout reaches the pool.
 #[tauri::command]
@@ -1513,7 +1513,7 @@ async fn share_card_to_app_group(app: tauri::AppHandle, card_id: String) -> Resu
     tauri_plugin_app_group::write_value_sync(&app, "bizbuz.profile", &json)
 }
 
-/// Permissive mirror of Linkitylink's `LinkCard`/`LinkEntry` — every field
+/// Permissive mirror of linkitylink's `LinkCard`/`LinkEntry` — every field
 /// optional/defaulted so a version skew between the two apps (one ahead of
 /// the other on a given phone) never breaks deserialization here.
 #[derive(Debug, Deserialize, Default)]
@@ -1570,8 +1570,8 @@ fn host_and_path(url: &str) -> (String, String) {
     (host, path)
 }
 
-/// Scoped-down equivalent of Linkitylink's `detect_platform`, limited to the
-/// hosts BizBuz actually has fields for. Returns (field name, handle).
+/// Scoped-down equivalent of linkitylink's `detect_platform`, limited to the
+/// hosts bizbuz actually has fields for. Returns (field name, handle).
 fn social_field_for_url(url: &str) -> Option<(&'static str, String)> {
     let (host, path) = host_and_path(url);
     let first_segment = |p: &str| p.split('/').next().unwrap_or("").trim_start_matches('@').to_string();
@@ -1616,10 +1616,10 @@ fn social_field_for_url(url: &str) -> Option<(&'static str, String)> {
 #[tauri::command]
 async fn import_from_linkitylink(app: tauri::AppHandle) -> Result<ImportFromLinkitylinkResult, String> {
     let raw = tauri_plugin_app_group::read_value_sync(&app, "linkitylink.card")?.ok_or_else(|| {
-        "Linkitylink hasn't shared anything yet. Open Linkitylink and tap \u{201c}Share to App Group\u{201d} first.".to_string()
+        "linkitylink hasn't shared anything yet. Open linkitylink and tap \u{201c}Share to App Group\u{201d} first.".to_string()
     })?;
     let card: LinkitylinkCardMirror =
-        serde_json::from_str(&raw).map_err(|e| format!("Couldn't read Linkitylink's shared card: {e}"))?;
+        serde_json::from_str(&raw).map_err(|e| format!("Couldn't read linkitylink's shared card: {e}"))?;
 
     let (mut instagram, mut x, mut tiktok, mut youtube, mut facebook) = (None, None, None, None, None);
     let (mut linkedin, mut github, mut codeberg, mut website) = (None, None, None, None);
@@ -1740,7 +1740,7 @@ pub struct CanonicalProfile {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idothis_rate_cents: Option<u64>,
     /// True once the user has connected a Stripe payout destination via
-    /// getpayed. Idothis uses this to gate the "Join" action.
+    /// getpayed. idothis uses this to gate the "Join" action.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub stripe_connected: Option<bool>,
     /// getpayed-owned. Where payouts land; read here (not written) so a
@@ -1889,7 +1889,7 @@ mod tests {
     /// save_canonical_profile), because this app has no UI for it and
     /// always sends None.
 
-    /// The two halves of the parity scheme, from BizBuz's side. A prod build has
+    /// The two halves of the parity scheme, from bizbuz's side. A prod build has
     /// to leave per-state bases completely alone — that is the whole product —
     /// and a dev build has to override them for everyone, or it would send any
     /// user with a real state to their per-state PROD base and only be half a
@@ -2052,7 +2052,7 @@ mod referral_program_tests {
 
     #[test]
     fn button_goes_through_the_tap_counter_now_the_program_is_live() {
-        assert!(REFERRALS_LIVE, "GetPayed is listed, so the program is on");
+        assert!(REFERRALS_LIVE, "getpayed is listed, so the program is on");
         assert_eq!(
             referral_button_href(SHARE, "abc-123"),
             "https://prod.8as.world/savage/r/abc-123?timestamp=1&hash=x-referral&signature=ff"

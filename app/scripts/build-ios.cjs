@@ -201,7 +201,7 @@ fs.writeFileSync(entitlementsPath, `<?xml version="1.0" encoding="UTF-8"?>
 console.log('    Patched App Group and keychain group entitlements (club.home.front)');
 
 // ── 5. Build IPA ───────────────────────────────────────────────────────────────
-console.log('\n==> Building BizBuz IPA...');
+console.log('\n==> Building bizbuz IPA...');
 const conf = JSON.parse(fs.readFileSync(path.join(ROOT, 'src-tauri', 'tauri.conf.json'), 'utf8'));
 const ipaName = `${conf.productName}.ipa`;
 const buildArm64 = path.join(genApple, 'build', 'arm64');
@@ -314,7 +314,7 @@ fs.copyFileSync(ipaSrc, path.join(buildDir, versionedIpaName));
 // worse than no IPA, because it looks like it works.
 const host = buildEnvName === 'prod' ? 'prod.8as.world' : 'dev.8as.world';
 const otherHost = buildEnvName === 'prod' ? 'dev.8as.world' : 'prod.8as.world';
-// BizBuz can't be verified by URL: `dev.8as.world` is LEGACY_BASE_HOST and
+// bizbuz can't be verified by URL: `dev.8as.world` is LEGACY_BASE_HOST and
 // ships in every build regardless of env, so finding it proves nothing. The
 // marker build.rs bakes in is the evidence instead.
 const expectations = [

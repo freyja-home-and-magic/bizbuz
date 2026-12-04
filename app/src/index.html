@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-    <title>BizBuz</title>
+    <title>bizbuz</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,20 +23,20 @@
             <div class="cards-grid" id="cards-grid"></div>
 
             <section class="referral-section">
-                <p class="referral-label">Invite friends to BizBuz</p>
+                <p class="referral-label">Invite friends to bizbuz</p>
                 <!-- The referral program (referral_status in lib.rs). Until it's
                      switched on, only the share button shows, as before. -->
                 <div class="referral-earn" id="referral-cta" hidden>
-                    <p class="referral-earn-title">Get paid for sharing BizBuz</p>
-                    <p class="hint">Each month, half of what BizBuz earns is shared with the people whose invites and cards send friends to the App Store, up to $50 each. Set up payouts in GetPayed to join, then come back here for your invite.</p>
-                    <button type="button" class="btn btn-primary" id="referral-connect-btn">Set Up Payouts in GetPayed</button>
+                    <p class="referral-earn-title">Get paid for sharing bizbuz</p>
+                    <p class="hint">Each month, half of what bizbuz earns is shared with the people whose invites and cards send friends to the App Store, up to $50 each. Set up payouts in getpayed to join, then come back here for your invite.</p>
+                    <button type="button" class="btn btn-primary" id="referral-connect-btn">Set Up Payouts in getpayed</button>
                 </div>
                 <div class="referral-earn" id="referral-earning" hidden>
                     <p class="referral-earn-title">You earn when friends tap your invite</p>
-                    <p class="hint">Each month, half of what BizBuz earns is shared with the people whose invites and cards send friends to the App Store, up to $50 each, paid to the Stripe account you set up in GetPayed. Taps on the "Make your own" button under your cards count too.</p>
+                    <p class="hint">Each month, half of what bizbuz earns is shared with the people whose invites and cards send friends to the App Store, up to $50 each, paid to the Stripe account you set up in getpayed. Taps on the "Make your own" button under your cards count too.</p>
                     <p class="referral-stats" id="referral-stats"></p>
                 </div>
-                <button type="button" class="btn btn-secondary" id="referral-share-btn">Share BizBuz</button>
+                <button type="button" class="btn btn-secondary" id="referral-share-btn">Share bizbuz</button>
             </section>
 
             <!-- Not a debug affordance any more: this is the in-app data
@@ -52,7 +52,7 @@
         <!-- Edit Profile view -->
         <section id="edit-view" class="view" hidden>
             <header class="view-header">
-                <h1>Your BizBuz Profile</h1>
+                <h1>Your bizbuz Profile</h1>
                 <!-- This used to read "This stays on your device — nothing is
                      uploaded," which stopped being true once saving started
                      triggering a background publish. The card's contents go to
@@ -65,7 +65,7 @@
             <form id="profile-form">
                 <div class="avatar avatar-editable" id="photo-preview"></div>
                 <button type="button" class="btn btn-secondary" id="choose-photo-btn">Choose Photo</button>
-                <button type="button" class="btn btn-secondary" id="import-linkitylink-btn">Import from Linkitylink</button>
+                <button type="button" class="btn btn-secondary" id="import-linkitylink-btn">Import from linkitylink</button>
 
                 <label>Name
                     <input type="text" id="field-name" placeholder="Ada Lovelace" required>
@@ -143,7 +143,7 @@
             <div class="view-scroll">
                 <header class="view-header">
                     <h1>Shared Profile</h1>
-                    <p class="subtitle">Synced across BizBuz, Linkitylink, and other apps in this group.</p>
+                    <p class="subtitle">Synced across bizbuz, linkitylink, and other apps in this group.</p>
                 </header>
 
                 <form id="canonical-profile-form">

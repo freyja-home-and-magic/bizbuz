@@ -178,7 +178,7 @@ chooseePhotoBtn.addEventListener('click', async () => {
 
 importLinkitylinkBtn.addEventListener('click', async () => {
     importLinkitylinkBtn.disabled = true;
-    setStatus('Checking for a shared Linkitylink card…');
+    setStatus('Checking for a shared linkitylink card…');
     try {
         const r = await core.invoke('import_from_linkitylink');
         const nameEl = document.getElementById('field-name');
@@ -196,8 +196,8 @@ importLinkitylinkBtn.addEventListener('click', async () => {
         }
         renderSocialsGrid();
         setStatus(r.skippedCount > 0
-            ? `Imported from Linkitylink. ${r.skippedCount} link${r.skippedCount === 1 ? '' : 's'} couldn't be imported (BizBuz supports Instagram, X, TikTok, YouTube, Facebook, LinkedIn, GitHub, Codeberg, and one website link).`
-            : 'Imported from Linkitylink!');
+            ? `Imported from linkitylink. ${r.skippedCount} link${r.skippedCount === 1 ? '' : 's'} couldn't be imported (bizbuz supports Instagram, X, TikTok, YouTube, Facebook, LinkedIn, GitHub, Codeberg, and one website link).`
+            : 'Imported from linkitylink!');
     } catch (err) {
         setStatus(`${err}`); // Rust already returns a complete, user-facing sentence
     } finally {
@@ -210,7 +210,7 @@ shareAppGroupBtn.addEventListener('click', async () => {
     shareAppGroupBtn.disabled = true;
     try {
         await core.invoke('share_card_to_app_group', { cardId: activeCard.id });
-        setStatus('Shared. Linkitylink can now import this profile.');
+        setStatus('Shared. linkitylink can now import this profile.');
     } catch (err) {
         setStatus(`Couldn't share: ${err}`);
     } finally {
@@ -702,11 +702,11 @@ referralShareBtn.addEventListener('click', async () => {
 // ── Referral program ─────────────────────────────────────────────────────────
 //
 // Once switched on (see referral_status in lib.rs), people who have set up
-// payouts in GetPayed share in BizBuz's monthly earnings by how often their
+// payouts in getpayed share in bizbuz's monthly earnings by how often their
 // invite is tapped. Until they've connected, the share button gives way to
 // a prompt to do that; afterwards it comes back with this month's taps and
 // what has been paid. Re-checked whenever the app comes back to the front,
-// so returning from GetPayed shows the invite straight away.
+// so returning from getpayed shows the invite straight away.
 const referralCta = document.getElementById('referral-cta');
 const referralEarning = document.getElementById('referral-earning');
 const referralStats = document.getElementById('referral-stats');
@@ -757,12 +757,12 @@ referralConnectBtn.addEventListener('click', async () => {
     try {
         await core.invoke('plugin:shell|open', { path: getpayedUrl });
     } catch (err) {
-        setStatus(`Couldn't open GetPayed: ${err}`);
+        setStatus(`Couldn't open getpayed: ${err}`);
     }
 });
 
 // The payment pool: registers this phone's HomeFront identity (shared by
-// every HomeFront app) and, once GetPayed is connected, where its earnings
+// every HomeFront app) and, once getpayed is connected, where its earnings
 // go. Quiet on failure; the next launch tries again.
 function joinPool() {
     core.invoke('join_pool').catch(() => {});
@@ -1027,7 +1027,7 @@ const BIZBUZ_SOCIAL_DEFS = [
 ];
 
 // Local-only: reads the `cards` array already loaded in memory (all of
-// BizBuz's own saved cards, not just the active one). First-non-empty-per-
+// bizbuz's own saved cards, not just the active one). First-non-empty-per-
 // slug wins; never overwrites a field already present in the profile.
 profilePullBtn.addEventListener('click', () => {
     const existingSlugs = new Set(pendingProfileFields.map((f) => f.slug));

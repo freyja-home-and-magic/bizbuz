@@ -1,9 +1,9 @@
 /**
- * vCard 3.0 generation for BizBuz profiles.
+ * vCard 3.0 generation for bizbuz profiles.
  *
  * Pure, dependency-free functions so this module works identically in
  * server.js (Node) and the Tauri app's webview (browser), the two places
- * BizBuz turns a profile into a downloadable/shareable contact card.
+ * bizbuz turns a profile into a downloadable/shareable contact card.
  */
 
 /**

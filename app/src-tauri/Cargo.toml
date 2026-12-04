@@ -1,6 +1,6 @@
 [package]
 name = "bizbuz"
-version = "0.4.1"
+version = "0.4.2"
 description = "BizBuz — create your digital business card and share it"
 authors = ["Freyja - Love and Magic"]
 edition = "2021"
